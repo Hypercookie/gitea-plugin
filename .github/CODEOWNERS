@@ -1,0 +1,6 @@
+# Changes to the CI pipeline, release process and security settings need the owner.
+/.github/          @Hypercookie
+/scripts/          @Hypercookie
+/gradle.properties @Hypercookie
+/gradle/           @Hypercookie
+/build.gradle.kts  @Hypercookie
