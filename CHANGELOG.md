@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+## [1.2.5-252] - 2026-11-30
+
+- Changelog update - `v1.2.1` by @github-actions[bot] in https://github.com/Hypercookie/gitea-plugin/pull/77
+- Changelog update - `v1.2.2` by @github-actions[bot] in https://github.com/Hypercookie/gitea-plugin/pull/81
+- Changelog update - `v1.2.3` by @github-actions[bot] in https://github.com/Hypercookie/gitea-plugin/pull/86
+- Changelog update - `v1.2.4` by @github-actions[bot] in https://github.com/Hypercookie/gitea-plugin/pull/98
+- Add a CI gate check and start builds for changelog PRs by @Hypercookie in https://github.com/Hypercookie/gitea-plugin/pull/101
+- Publish from the protected marketplace environment by @Hypercookie in https://github.com/Hypercookie/gitea-plugin/pull/102
+- Release 1.2.5 by @Hypercookie in https://github.com/Hypercookie/gitea-plugin/pull/103
+
 ## [1.2.4-252] - 2026-11-25
 
 - Support new IntelliJ Platform and Gitea versions by @github-actions[bot] in https://github.com/Hypercookie/gitea-plugin/pull/78
@@ -23,8 +33,6 @@
 - Prepare release 1.2.3: highlight multi-line comments, suggestions and MCP by @Hypercookie in https://github.com/Hypercookie/gitea-plugin/pull/83
 - Name the plugin "Gitea pull requests & MCP" by @Hypercookie in https://github.com/Hypercookie/gitea-plugin/pull/84
 - Use the new plugin name in the README by @Hypercookie in https://github.com/Hypercookie/gitea-plugin/pull/85
-
-**Full Changelog**: https://github.com/Hypercookie/gitea-plugin/compare/v1.2.2...v1.2.3
 
 ## [1.2.0-252] - 2026-11-05
 
@@ -133,8 +141,9 @@
 - Commit status checks in a "Gitea Commit Checks" column of the Git log.
 - Editable pull request diffs and Jump to Source while the pull request branch is checked out.
 
-[Unreleased]: https://github.com/Hypercookie/gitea-plugin/compare/v1.2.4-252...HEAD
-[1.2.4-252]: https://github.com/Hypercookie/gitea-plugin/compare/v1.2.0-252...v1.2.4-252
+[Unreleased]: https://github.com/Hypercookie/gitea-plugin/compare/v1.2.5-252...HEAD
+[1.2.5-252]: https://github.com/Hypercookie/gitea-plugin/compare/v1.2.4-252...v1.2.5-252
+[1.2.4-252]: https://github.com/Hypercookie/gitea-plugin/compare/v1.2.3-252...v1.2.4-252
 [1.2.3-252]: https://github.com/Hypercookie/gitea-plugin/compare/v1.2.0-252...v1.2.3-252
 [1.2.0]: https://github.com/Hypercookie/gitea-plugin/compare/v1.1.1-252...v1.2.0
 [1.2.0-252]: https://github.com/Hypercookie/gitea-plugin/compare/v1.2.0...v1.2.0-252
