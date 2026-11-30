@@ -26,6 +26,9 @@ jobs:
   release:
     name: Publish Plugin
     runs-on: ubuntu-latest
+    # The signing and Marketplace secrets live in this environment. It needs
+    # the owner's approval and only accepts runs from main or v* tags.
+    environment: marketplace
     permissions:
       contents: write
       pull-requests: write
