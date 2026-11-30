@@ -29,6 +29,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write    # start the build checks for the changelog PR
     env:
       # Read by the Publish Plugin step's condition; a step's own env is not
       # visible to its `if`.
@@ -139,3 +140,8 @@ jobs:
             --head "$BRANCH"; then
             echo "::warning::Could not open the changelog PR. Open it manually: https://github.com/${{ github.repository }}/pull/new/$BRANCH"
           fi
+
+          # A PR opened with GITHUB_TOKEN starts no checks by itself, and main
+          # requires "CI gate". A dispatched run reports on the branch head.
+          gh workflow run build.yml --ref "$BRANCH" \
+            || echo "::warning::Could not start the build for $BRANCH. Run the Build workflow on it by hand."

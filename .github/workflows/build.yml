@@ -169,7 +169,7 @@ jobs:
 
   releaseDraft:
     name: Release draft
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: [ build, verify, gitea ]
     runs-on: ubuntu-latest
     permissions:
@@ -210,3 +210,20 @@ jobs:
             --draft \
             --title $VERSION \
             --notes-file $RELEASE_NOTE
+
+  # The one check main requires. The matrices above change with platforms/ and
+  # .github/gitea-versions.txt, and the ruleset matches check names literally,
+  # so requiring the individual jobs would break whenever those lists change.
+  # Runs even when a job failed or was skipped; only all-success passes.
+  gate:
+    name: CI gate
+    if: ${{ always() }}
+    needs: [ matrix, build, verify, gitea ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every job to succeed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$NEEDS" | jq -e 'all(.[]; .result == "success")' > /dev/null
